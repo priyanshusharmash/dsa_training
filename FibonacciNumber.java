@@ -1,10 +1,13 @@
 import java.util.Scanner;
 public class FibonacciNumber{
+	static int counter = 0;
+	static Integer[] memo = new Integer[100];
 	public static void main(String[] args){
 		Scanner sc = new Scanner(System.in);
 		int n = sc.nextInt();
 		int ans = fibNumber(n);
 		System.out.println(ans);
+		System.out.printf("Counter: %d",counter);
 	}
 	/*
 	private static int fibNumber(int n){
@@ -20,7 +23,10 @@ public class FibonacciNumber{
 	}
 	*/
 	private static int fibNumber(int n){
+		counter++;
+		if(memo[n]!=null) return memo[n];
 		if(n<2) return n;
-		return fibNumber(n-1)+ fibNumber(n-2);
+		memo[n]=fibNumber(n-1)+ fibNumber(n-2);
+		return memo[n];
 	}
 }
